@@ -49,41 +49,190 @@ form input, form button { font: inherit; min-height: 46px; padding: 8px 14px; bo
 form input { background: #141315; color: #faf7f8; width: 100%; margin-bottom: 12px }
 form button { background: #faf7f8; color: #141315; font-weight: 600; cursor: pointer }
 form p { color: #f5a3c4 }
+form.edit, .admin { max-width: 760px; padding: 8px 0 40px; font: 17px/1.5 'Source Sans 3', Arial, sans-serif }
+form select, form textarea { font: inherit; width: 100%; padding: 8px 14px; border: 1px solid #aca5a9; border-radius: 0; background: #141315; color: #faf7f8; margin-bottom: 16px; min-height: 46px }
+form textarea { font: 18px/1.7 'Source Serif 4', Georgia, serif; min-height: 60vh; resize: vertical }
+textarea:focus-visible, select:focus-visible { outline: 3px solid #f5a3c4; outline-offset: 3px }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+form button.alt, .admin button { font: inherit; min-height: 46px; padding: 8px 14px; background: none; color: #faf7f8; border: 1px solid #aca5a9; cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+.admin ul { list-style: none; padding: 0 }
+.admin li { border-top: 1px solid #3b373c; padding: 12px 0 }
+.admin li a { font-size: 20px; color: #faf7f8 }
+.admin small { display: block; color: #aca5a9; font-size: 15px }
+.edit-link { display: inline-block; margin-top: 12px; font: 600 16px 'Source Sans 3', Arial, sans-serif; color: #faf7f8 }
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap"><a href="#">K<i>&amp;</i>A Diary</a></div></header>
 <main class="wrap" id="app"><noscript>Trang này cần bật JavaScript.</noscript></main>
 <script>
-const DATA = {"261226":"\u003carticle class=\"post\">\u003cdiv class=\"side\">\u003cspan class=\"kick\">Thứ 7\u003c/span>\u003csmall>26 tháng 12, 2026\u003c/small>\u003c/div>\u003cdiv class=\"body\">\u003ch1>Giáng sinh 2026\u003c/h1>\u003cdiv class=\"text\">\u003cp>Bây giờ là 23:14 ngày 26/12/2026, sau khi từ Hải Minh trở về nhà, tôi đang nằm trên giường và viết lại kỉ niệm về quê nhà em đón Giáng sinh này.\u003c/p>\u003cp>Chấm điểm thì là 8/10, còn đối với em thì chắc là 9/10.\u003c/p>\u003ch2>Ngày 24: áo đôi và quà cáp\u003c/h2>\u003cp>Khởi đầu bằng ngày 24 trước. Tôi đưa em đi thi từ 6h, ngày hôm đó tôi work from home, nhưng thực tế tôi chỉ làm trong 15p :v và dành phần thời gian còn lại để giải trình về sai lầm của mình.\u003c/p>\u003cp>4h tôi đưa em đi lựa quần áo ở Uniqlo với tài chính trong 1 củ. Hai đứa chọn được cái áo rất ưng, đó là một cái áo len màu be, nó ấm, màu sắc tôn da và form cũng oke. Chúng tôi dự định 25 sẽ cùng nhau mặc đôi cái áo này đi chơi.\u003c/p>\u003cp>Mua đồ xong thì tôi đưa em đi thi, rồi chạy về nhà lấy quà. Tôi lấy một đống quà cho cả em và cháu chắt em, rồi đi kiếm quán ăn.\u003c/p>\u003cp>Tôi ăn mỳ trộn ở một quán vỉa hè gần ĐH Ngoại Thương, và thật sự là nó ncc. Giá thì đắt, tầm hơn 50k gì đó, và tôi nhận được một bát toàn mỳ và vô cùng ít topping, siêu ít topping luôn ấy. Tôi ngậm ngùi ăn nốt vì đã lỡ mua rồi.\u003c/p>\u003cp>Có vẻ bà chủ ở đó là người HP lên đây kiếm ăn, tôi nghe loáng thoáng cuộc trò chuyện qua điện thoại của bả với ai đó (có vẻ là người thân), nhắc rằng gia đình bả có nguồn gốc từ “cầu Đất” (một khu phố của HP).\u003c/p>\u003cp>Ăn xong tôi qua Circle K mua đồ ăn cho em, đấy là một cơm nắm bò phô mai và một hộp sữa Milo, mang qua đại học Luật đón em rồi đưa em đi xem phim. Không thấy em bình luận gì về đề thi, chứ tuần trước thi tiếng Anh xong thì em bù lu bù loa vì không làm được bài. Em bảo môn này là thi viết dựa vào tài liệu nên không biết trước được bài làm tốt hay không tốt.\u003c/p>\u003cp>Chúng tôi về nhà em để em cất đồ các thứ trước (quà Giáng sinh của tôi). Tôi có hơi hụt hẫng chút vì em có cả tá quà mà phản ứng hơi bình thản, cả lúc thấy đống quà tôi treo ở xe khi qua đón. Nhưng tôi cũng kệ, vì tôi biết em không phải kiểu bày tỏ cảm xúc nhiều.\u003c/p>\u003ch2>Tối 24: Avengers\u003c/h2>\u003cp>Rồi tối hôm đó bọn tôi xem Avengers. Phim kiểu gì mà dàn nhân vật chính thua toàn tập, thằng phản diện thì thắng, thắng trên mọi mặt trận, và kết phim là phản diện thống trị thế giới đó. Nhưng dù sao cũng đúng là Avengers có khác, kỹ xảo luôn luôn là tuyệt đối điện ảnh.\u003c/p>\u003cp>Sau phim này tôi biết thêm 1 chồng nữa của em - Người Sói. Em nhận chồng vì tay to (haha đương nhiên rồi, cứ người to là nhận chồng). Danh sách các chồng nay lại có thêm thành viên mới, còn tôi vẫn đang xếp hàng.\u003c/p>\u003cp>Rồi xong tụi tôi về nhà, thế là hết ngày 24. Tiếc rằng ngày này không được ở quê, ngày này ở quê mẹ em biểu diễn, tôi cũng muốn tận mắt xem người nhà em biểu diễn như nào.\u003c/p>\u003ch2>Ngày 25: đường về Hải Minh\u003c/h2>\u003cp>Sang ngày 25, ngày đầu của cuộc hẹn với Hải Minh.\u003c/p>\u003cp>Tối 24 tôi mải chơi nên ngủ muộn mà không chuẩn bị từ trước cho chuyến đi, định để sáng 25 dậy sớm chuẩn bị. Mà vì ngủ muộn nên tôi không dậy sớm nổi. Tôi đeo lens và soạn đồ. Đồ đạc thì đủ thôi, nhưng thiếu thứ quan trọng nhất: kính gọng, và việc cắt móng tay (để đảm bảo tháo lens an toàn). Tôi qua đón em hơi muộn một chút, và chúng tôi lên đường phi về Hải Minh.\u003c/p>\u003cp>Sáng 25 trời âm u, nhiều mây, cũng khá lạnh, tôi phóng tầm 60-100km, đường cũng thoáng nhưng hơi bụi, đi tầm gần 8h thì 11h, 11h rưỡi về đến Hải Minh.\u003c/p>\u003cp>Khi đi trên đê tả Ninh Cơ, chúng tôi có xuống chụp ảnh film vài tấm làm kỉ niệm. Tôi đưa em về nhà, hẹn nhau chiều nay 14h sẽ đi chơi, rồi tôi ra quán cà phê ở cầu Ngói ngồi. Ngồi đúng chỗ ngày xưa lần đầu qua tôi ngồi.\u003c/p>\u003cp>Tôi gọi điện cho mẹ, xin phép cho tối 25 overnight, và gọi điện cho các khách sạn ở Hải Hậu làm chỗ trú qua đêm, thậm chí còn đi đến 1 khách sạn để check var, nhưng khách sạn đó chủ đi đâu mất tiêu không hỏi được.\u003c/p>\u003cp>Rồi tôi tìm được một khách sạn nhiều đánh giá 5 sao, nhưng cách nhà em tận 10km. Hơi xa nhưng trông qua hình thì có vẻ chất lượng, giá cũng bình dân nên tôi chốt khách sạn đó. Có một khách sạn ở cầu Ngói tên là “My Way”, tôi cũng ghé vào thử hỏi nhưng chủ cũng đi đâu rồi.\u003c/p>\u003cp>Tôi chưa ra khách sạn thuê vội, vì tôi nghĩ thuê càng sớm thì càng phải trả phòng sớm, trong khi ngày 26 có thể chiều tôi mới về, mà cái giá 300k nó chỉ cho một ngày thôi, nên nếu thuê từ trưa thì trưa 26 đã phải trả phòng rồi, nên tôi để đến gần cuối chiều mới thuê.\u003c/p>\u003cp>Trong khoảng thời gian từ 12h-14h (đến lúc hẹn), tôi đi kiếm quán ăn rồi la cà ngắm đường phố chút. Tôi có bắt gặp một nghĩa trang Công giáo, tôi thấy rất lạ và vào xem thử. Tôi thấy một vài bát hương và hoa bị đổ, tôi dựng lại cho các cụ, và chắp tay cầu nguyện.\u003c/p>\u003cp>Tôi ăn bún cá trên đường lên huyện Hải Hậu, bún cá cũng tạm được, nhưng giá thì như thành phố, tầm 40k nếu tôi nhớ không nhầm. Ăn xong tôi quay lại chỗ nhà em, ngắm nhà thờ được trang trí, rồi đón em đi chơi.\u003c/p>\u003ch2>Nhà thờ, hang đá và biển\u003c/h2>\u003cp>Chiều 25 chúng tôi đi coi nhà thờ là chính, có cái nhà thờ gì mà năm nay trang trí hang đá lớn nhất Việt Nam mà tôi quên tên mất rồi (vừa tra gg thì đó là giáo xứ Xương Điền). Cái giáo xứ đó to với hoành tráng vcc. Ở đó có mấy hình ma nơ canh hình Chúa, hình Đức Mẹ, Đức Cha,... chúng chuyển động đi lại một động tác như đục gỗ, làm bánh, kéo cưa lừa xẻ các kiểu… tạo cảm giác các thánh đang làm việc của người dân cho gần gũi với bà con, cũng là một dạng trang trí nhà thờ sinh động nữa.\u003c/p>\u003cp>Mà tôi để ý nhà thờ nào cũng có hang đá, đường phố đi cũng đầy hang đá. Có vẻ người xóm đạo họ gắn Giáng sinh rất chặt chẽ với hang đá, vốn là để mô phỏng lại cảnh Chúa Jesus ra đời.\u003c/p>\u003cp>Đi coi nhà thờ chụp ảnh chán chê rồi chúng tôi phi ra biển. Nay trời siêu đẹp, trời xanh và ít mây, thời tiết lạnh nhưng có nắng ấm, không khí trong lành, có điều biển thì không đẹp - nó không xanh mà lại có màu nâu đục của phù sa, thứ mà tôi đã quá quen với biển miền Bắc. Chắc hiếm hoi mới có một dịp biển màu xanh trong, như lần thứ hai tôi về quê thăm em vào mùa hè năm nay.\u003c/p>\u003cp>Hình như tôi nhớ nhầm, chúng tôi ra biển rồi mới tới nhà thờ thì phải.\u003c/p>\u003ch2>Căn phòng ở tầng 3\u003c/h2>\u003cp>Sau đó 4h tôi đưa em về nhà để em chuẩn bị đi lễ. Tôi thì ra khách sạn đã định trước để thuê phòng. Tôi thấy bà cô chủ nhà trông y Trương Mỹ Lan =))) với trông cũng hơi đanh đá nên tôi hơi rén, ban đầu tôi còn định gọi là bà cơ, nhưng thôi gọi cô xưng cháu cho tôn trọng. Cô ấy xếp cho tôi phòng ở tầng 3 cho yên tĩnh, tôi thầm nghĩ ủa thế không phải tầng 3 thì tầng 2 hay ồn lắm hả =)) mà ồn là nó có cái tiếng gì vậy.\u003c/p>\u003cp>Rồi tôi lên nhận phòng. Phòng ốc khá là sạch sẽ gọn gàng, nhưng mà có cảm giác như mấy nhà nghỉ của năm 2010, có ghế gỗ, gạt tàn, tivi (nhưng không bật được), nhà tắm + bồn vệ sinh chung chỗ.\u003c/p>\u003cp>Không có tủ quần áo, máy sấy thì tôi xuống xin bà chủ, được cái view khá oke,… nhưng điều làm tôi bất ngờ nhất là cái ghế tình yêu - lần đầu tôi thấy ngoài đời, và cái bao cao su vứt trong thùng rác nhà tắm. Giờ thì tôi hiểu cái tiếng ồn mà bà chủ ẩn ý nó là cái gì rồi. Phòng tôi đánh giá là 7/10. Đủ ở là được rồi. Còn cái ghế tình yêu thì coi như món quà của trải nghiệm nhìn vậy.\u003c/p>\u003cp>Nhưng ở trong phòng này tôi cứ có cảm giác bất an thế nào mà không lý giải được. Mà ở phòng này tôi có cảm giác nứng nứng kiểu gì, đầu dưới cứ nhột nhột. Chẳng biết có vị thần horny nào cư ngụ ở đây không.\u003c/p>\u003ch2>Buổi lễ và bát mì 59k\u003c/h2>\u003cp>Tôi ở phòng chơi đến 5h rưỡi thì tắm rửa, sấy tóc, lên đồ. Nhưng em hẹn 7h rưỡi, 8h mới ra đón em.\u003c/p>\u003cp>Tôi ra nhà thờ Quần Phương ở gần trường A Hải Hậu, vào đó ngồi nghe lễ cùng. Nội dung buổi lễ đại loại là nên yêu thương gia đình, mọi người, đừng đối xử với mọi người những điều mà mình không muốn bị đối xử,... và một lúc bất chợt nào đó tôi đã liên hệ điều đó với chuyện của hai đứa.\u003c/p>\u003cp>Cha xứ ví von bài giảng bằng việc hỏi bọn trẻ nhỏ làm thế nào để phân biệt giữa ánh sáng với bóng tối, và đáp án là khi nào người anh em đứng ngay cạnh mà không nhận ra thì đó là bóng tối, còn nếu nhận ra thì đó là ánh sáng.\u003c/p>\u003cp>Tôi ngồi lễ, bắt chước những người theo đạo làm lễ, trông như người theo đạo thật. Có một bà trông giống bà Nết nhà tôi - tóc bạc, gầy gò, già cả, trông rất là cụ bà Việt Nam ở quê điển hình, nhưng đọc kinh thuộc làu. Tôi thầm nghĩ chắc Công giáo đã ở xứ này từ đời cụ kị nhà tôi rồi, và nó tựa như văn hoá ở đây.\u003c/p>\u003cp>Lễ xong tôi đi ăn, và tôi thề rằng đó là món ăn lỗ vốn nhất của tôi trong mấy tháng gần đây. Một bát mì trộn có phết sốt Hàn Quốc, 3 miếng thịt, 3 miếng viên, và nó tính tôi 59k =))))) quá là mất dạy.\u003c/p>\u003cp>Tôi chọn quán đó vì nó trang trí biển hiệu rất là bắt mắt, lại gần trường A Hải Hậu, nếu là đối diện cổng trường thì tôi nghĩ thầm chắc cũng ngon bổ rẻ, nhưng nó đ bổ rẻ tí nào. Tôi vào thì thấy “mì trộn Hàn Quốc - best seller” và nhìn giá đắt nhất tiệm thì thầm nghĩ chắc là đầy đủ chất lượng lắm đây, nhưng thực tế lại ngược lại hoàn toàn. Tôi đợi 15p, rồi đớp bát mì trong 5p đồng hồ, chán.\u003c/p>\u003ch2>Tối Giáng sinh cùng em\u003c/h2>\u003cp>Rồi tôi qua đón em. Em trang điểm hôm 25 này trông xinh gái vô cùng, siêu siêu xinh gái luôn. Má hồng, môi bóng đỏ, mặt trắng, cười lên thì phải gọi là nghiêng nước nghiêng thành.\u003c/p>\u003cp>Tôi muốn phủ nhận điều đó lắm, chả hiểu sao. Bình thường người ta có người yêu xinh thì phải sung sướng tự hào, còn tôi thấy em xinh thì lại thấy bất an.\u003c/p>\u003cp>Em mặc áo ngoài lẫn trong đều là tôi tặng, vô cùng xinh gái. Ban đầu em mặc quần đùi đen ngắn (như mọi lần đi chơi).\u003c/p>\u003cp>Nhưng đang đi xe thì em ngẫm lại sao đường phố chẳng ai mặc giống mình, trời thì rét, nên em ghé một cái hàng mua một cái quần dài mặc thay. Lựa được cái quần khá là ưng, lại còn trông có vẻ khá giống quần tôi đang mặc nữa.\u003c/p>\u003cp>Em kể tối đó em ăn món nướng. Ban đầu tôi hỏi ăn ở đâu thì em bảo ăn ngoài sân. Tôi mới hỏi ủa, sao anh qua nhà em lúc trước có thấy mọi người gác bếp ngoài sân đâu. Xong em lại bảo ăn trong nhà, khiến tôi càng thấy kỳ. Bình thường người ta ăn đồ nướng ngoài trời vì nhiều lý do khoa học, từ khói, mùi thức ăn đến vấn đề thông thoáng và an toàn,... cũng giống như đốt lửa trại thì người ta thường chọn ngoài trời chứ chẳng ai mang cả đống củi vào phòng khách để đốt. Hơn nữa em bảo em mặc áo uniqlo lúc ăn nướng mà đi với em ngay cả khi tôi dí sát mũi vào ngửi cũng chẳng thấy mùi gì, và nhiều điểm bất hợp lý khác nữa. Nhưng mà thôi kệ em bảo thật là ăn nướng thì cứ chấp nhận vậy. Chuyện đó mà nói xạo thì cũng có được cái gì đâu, nên tôi không để tâm thật hay không lắm.\u003c/p>\u003cp>Rồi hai đứa đi chụp Giáng sinh ở nhà thờ nào tôi quên rồi, nhưng nhà thờ đó có ông già Noel to nhất (vừa tra mạng thì là giáo xứ Xuân Dục), chúng tôi chụp ảnh trong hang đá, chụp ở cây thông. Chủ yếu tôi chụp em là chính, trộm vía hôm nay tôi chụp ảnh khá lên tay, và bản thân em cũng rất xinh, áo mua tặng thì tôn da tôn dáng, ảnh chụp cũng đẹp, em ưng lắm, vui lắm. Tôi thì cũng vui theo, vì thấy em xinh xắn, vui vẻ thì tâm trạng tôi cũng vui hẳn lên.\u003c/p>\u003cp>Sau khi đi nhà thờ thì có được cả đống ảnh, em tha hồ CapCut.\u003c/p>\u003ch2>Quán cà phê của lần đầu\u003c/h2>\u003cp>Điểm đến tiếp theo sau đó là quán cà phê mà lần đầu tôi qua Hải Hậu em đưa tôi đến. Chúng tôi ngồi ở tầng 1, tâm sự.\u003c/p>\u003cp>Tâm sự linh tinh và rồi tôi hỏi một câu mà tôi đã luôn muốn hỏi:\u003c/p>\u003cp>“Thế Giáng sinh năm nay Tẽm có quà gì cho anh không?”\u003c/p>\u003cp>Em lặng suy nghĩ một chút, rồi nhí nhảnh đáp:\u003c/p>\u003cp>“Em xin lỗi nhó, năm nay không có rui.”\u003c/p>\u003cp>“Thật á”, tôi cười đáp.\u003c/p>\u003cp>“Ôi thế là giống 19/11 à”, em khúc khích.\u003c/p>\u003cp>19/11/2025 là thời điểm năm ngoái chúng tôi mập mờ với nhau, đó là ngày lễ đàn ông, và tôi cũng không có quà trong ngày đó. Lúc đó là chưa yêu nên tôi có thể hiểu được, tuy nhiên về sau tôi đã confirm với em là tôi rất tủi thân về việc đó.\u003c/p>\u003cp>Rồi sau đó chúng tôi trêu đùa về việc đó. Tôi không trách móc Tẽm gì, tôi bảo: “Em không có quà cho anh, nhưng ít ra em cho anh thấy em đồng hành với anh trong suốt dịp này, nên anh sẽ không sao cả đâu.”\u003c/p>\u003cp>Tôi nói như vậy, và điều đó không sai. Thực sự tôi cảm thấy được sự đồng hành của em xuyên suốt Giáng sinh này. Nhưng điều đó cũng không hoàn toàn xoa dịu được tôi.\u003c/p>\u003cp>Tôi đã dành ra rất nhiều tâm sức chuẩn bị quà trong thời điểm khó khăn của chính mình, không chỉ cho em mà cả gia đình em, nên khi không có món quà và lời chúc nào nhận về, tôi cũng thấy chạnh lòng.\u003c/p>\u003cp>Giáng sinh năm ngoái tôi có quà từ em, trong món quà ấy có một bức thư tay, và trong bức thư tay ấy có một dòng rằng “Giáng sinh là dịp quan trọng nhất với người Công giáo…”. Nhớ tới dòng đó, tôi lại buồn hơn một chút.\u003c/p>\u003cp>Rồi cuộc trò chuyện rất thoải mái tự nhiên thôi, và tôi cũng làm nó thoải mái. Tâm trí lúc đó của tôi cũng thoải mái.\u003c/p>\u003cp>Xong chúng tôi đi chụp photobooth với nhau, ảnh ra cũng rất đẹp. Dường như Giáng sinh này đang diễn ra theo chiều hướng làm hài lòng chúng tôi.\u003c/p>\u003ch2>Một đêm khó ngủ\u003c/h2>\u003cp>Trên đường về nhà nghỉ, tôi tìm quán tạp hoá mua vài đồ mà đóng cửa hết cả. Lúc đó 10h rưỡi và tôi khá bất ngờ khi mọi nơi đóng cửa hết, ở quê họ ngủ sớm thật.\u003c/p>\u003cp>Về đến nhà nghỉ, tôi vào game với bạn bè, coi ảnh của chúng tôi gửi cho nhau.\u003c/p>\u003cp>Tôi tháo cái lens mới mua thì móng tay làm rách 1 bên lens. Tôi check thì nhớ ra đã quên béng cái kính gọng ở nhà, rồi ôm đầu rằng ngày mai mình sẽ phải lái xe ở tốc độ cao hơn 100km với một bên mắt bị chột. Và rồi tôi phải nói chuyện với em để ngày mai về sớm, tranh thủ lúc trời sáng, vì về tối với đôi mắt mờ thì rất nguy hiểm.\u003c/p>\u003cp>Đêm đó tôi hối hận vì sao mình không bỏ đi cái tính trì hoãn từ hôm trước, chịu chuẩn bị đầy đủ mọi thứ và cắt móng tay đi thì tôi đã có thể về muộn hơn chút, được tận hưởng quãng thời gian ở quê hơn, và việc di chuyển cũng an toàn hơn nhiều nữa.\u003c/p>\u003cp>Tận 4h tôi mới ngủ được, vì cảm giác bất an cản tôi không ngủ nổi.\u003c/p>\u003cp>Gió cứ đập vào cửa tạo thành tiếng gõ cửa ghê bỏ mẹ, với lúc thiu thiu ngủ tôi cứ nghe thấy tiếng chuông nhà thờ đánh liên tục, chẳng biết là qua điện thoại khi tôi call cho em hay tôi mơ ra nữa. Chả biết có phải chiều tôi đến nghĩa địa, làm gì mạo phạm rồi bị ma về trêu không.\u003c/p>\u003ch2>Ngày 26: về lại Hà Nội\u003c/h2>\u003cp>Sáng hôm sau, tôi ngủ đến gần 12h, nằm chơi đến 1h, dậy đánh răng rửa mặt, đeo nốt một bên lens còn lại. Tôi thấy tầm nhìn 1 bên mắt bị chột cũng không tệ lắm, tôi vẫn nhìn được khá rõ.\u003c/p>\u003cp>Tôi xuống trả phòng, đi ăn trưa ở quán mà trước đó em đề xuất. Quán đó khá ngon và đầy đủ, giá cả hợp lý, bù đắp cho cái bụng đói của tôi sau một đêm chịu đựng do cái món mỳ trộn chết tiệt từ tối qua. Tôi tranh thủ lượn hết các nhà thờ, chụp ảnh, rồi hơn 3h qua đưa em quay về HN.\u003c/p>\u003cp>Tôi quên mất sạc dự phòng ở hotel nên phải quay lại lấy, tốn thêm 30p. Mẹ nó không biết bao giờ mình mới sửa được cái tính bất cẩn này.\u003c/p>\u003cp>Rồi chúng tôi lên HN, khá là tốn thời gian, dù đã cố gắng phóng nhưng gần 7h chúng tôi mới đến (mất hơn 3 tiếng).\u003c/p>\u003cp>Tôi về nhà, nằm oạch lên giường, sung sướng vãi chưởng, nhà vẫn là nhà, nơi để về vẫn là an toàn và sung sướng nhất.\u003c/p>\u003ch2>Một tuần sắp xa nhau\u003c/h2>\u003cp>Ngày mai 6h rưỡi tôi qua đón em đi thi. Đón em đi thi rồi đi rửa ảnh, sau đó chúng tôi lại xa nhau 1 tuần nữa, khi tôi về quê nghỉ liền 1 tuần sau (tôi work from home) và em ở lại Hà Nội học tập.\u003c/p>\u003cp>Tôi có hỏi em có suy nghĩ gì về việc tôi về quê 1 tuần sau này không, có tự lo được không, có ở HN một mình được không, có buồn có hụt hẫng gì không. Mặt em cũng có hơi tụt mood, nhưng trả lời là vẫn ổn, nếu anh có ở trên đây thì tụi mình cũng có làm gì đâu, chỉ t4 với t7 đi học thôi.\u003c/p>\u003cp>Tôi hỏi thế còn giao thừa, em bảo: “Em chẳng muốn đi xem pháo hoa, nằm nhà ngủ đọc truyện gay còn sướng hơn, nếu anh rủ thì em mới đi thôi.” Vậy nên tôi cũng an tâm phần nào.\u003c/p>\u003ch2>Chốt ra\u003c/h2>\u003cul>\u003cli>Tôi cần phải sửa cái tính trì hoãn và bất cẩn của mình.\u003c/li>\u003cli>Tôi thở phào nhẹ nhõm vì chuyến đi này diễn ra êm xuôi, và có rất nhiều ảnh đẹp.\u003c/li>\u003cli>Tôi cảm thấy em thực sự muốn ở bên tôi. Em là người xinh đẹp, nhí nhảnh, ổn định, thuỷ chung và tích cực, tôi trân trọng em vì điều đó.\u003c/li>\u003c/ul>\u003ch2>Gửi Tẽm\u003c/h2>\u003cp>Còn đây là phần anh muốn nói riêng với Tẽm.\u003c/p>\u003cp>Anh vẫn hơi buồn vì Giáng sinh này mình không có quà và lời chúc nào. Anh không phải kiểu đàn ông quá coi trọng quà cáp, và anh cũng không muốn biến quà cáp thành thước đo tình yêu. Nhưng thành thật mà nói, anh vẫn cảm thấy tủi thân.\u003c/p>\u003cp>Có lẽ điều khiến anh buồn không hẳn là việc không nhận được một món quà, mà là cảm giác những gì mình dành cho em đang dần trở thành điều mặc nhiên, trong khi anh vẫn mong mình được yêu thương và trân trọng theo cách tương tự. Chỉ một lời chúc thôi là anh cũng vui rồi.\u003c/p>\u003cp>Vì yêu nên hy sinh là đương nhiên, nhưng nó phải từ cả hai phía. Hôm ở quán cà phê anh nói nhẹ thôi, nên anh viết lại ở đây, mong em hiểu và để ý anh hơn một chút.\u003c/p>\u003c/div>\u003cnav aria-label=\"Bài khác\">\u003ca href=\"#\">Tất cả bài viết\u003c/a>\u003c/nav>\u003c/div>\u003c/article>","":"\u003csection class=\"month\">\u003ch2 class=\"side\">Tháng 12\u003csmall>2026\u003c/small>\u003c/h2>\u003cdiv class=\"body\">\u003ca class=\"card lead\" href=\"#261226\">\u003cspan class=\"kick\">Thứ 7, 26/12\u003c/span>\u003cb>Giáng sinh 2026\u003c/b>\u003cspan>Bây giờ là 23:14 ngày 26/12/2026, sau khi từ Hải Minh trở về nhà, tôi đang nằm trên giường và viết lại kỉ niệm về quê nhà em đón Giáng sinh…\u003c/span>\u003c/a>\u003c/div>\u003c/section>"};
+const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8787' : 'https://ka-diary.pages.dev';
 const app = document.getElementById('app');
-let views;
-function show() {
-  if (!views) return;
-  app.innerHTML = views[location.hash.slice(1)] || views[''];
-  scrollTo(0, 0);
+const $ = id => document.getElementById(id);
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+const lines = s => s.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+const render = s => lines(s).map(l =>
+  l.startsWith('## ') ? `<h2>${inline(l.slice(3))}</h2>` : l.startsWith('- ') ? `<li>${inline(l.slice(2))}</li>` : `<p>${inline(l)}</p>`
+).join('').replace(/(<li>.*?<\/li>)+/g, '<ul>$&</ul>');
+const cut = s => s.length <= 140 ? s : s.slice(0, 140).replace(/\s+\S*$/, '') + '…';
+const DAYS = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+const dated = p => {
+  const y = 2000 + +p.id.slice(0, 2), mo = +p.id.slice(2, 4), d = +p.id.slice(4), full = `${d} tháng ${mo}, ${y}`;
+  return { ...p, y, mo, full, short: `${d}/${mo}`, day: DAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()], title: p.title || full };
+};
+
+// ---- đọc ----
+const card = (p, cls = '', pre = '') => `<a class="card ${cls}" href="#${p.id}"><span class="kick">${pre}${p.day}, ${p.short}</span><b>${esc(p.title)}</b><span>${esc(cut((lines(p.body)[0] ?? '').replace(/\*/g, '')))}</span></a>`;
+function listView(posts) {
+  const months = Object.values(Object.groupBy(posts, p => `m${p.y}-${p.mo}`));
+  return months.map((ps, i) => {
+    const rest = i ? ps : ps.slice(1);
+    return `<section class="month"><h2 class="side">Tháng ${ps[0].mo}<small>${ps[0].y}</small></h2><div class="body">${i ? '' : card(ps[0], 'lead')}${rest.length ? `<div class="grid">${rest.map(p => card(p)).join('')}</div>` : ''}</div></section>`;
+  }).join('') || '<p>Chưa có bài nào.</p>';
 }
-addEventListener('hashchange', show);
-const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function unlock(password) {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(DATA.salt), iterations: DATA.iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(DATA.iv) }, key, bytes(DATA.data));
-  views = JSON.parse(new TextDecoder().decode(plain));
-  sessionStorage.setItem('diary', password);
-  show();
+const article = (p, foot) => `<article class="post"><div class="side"><span class="kick">${p.day}</span><small>${p.full}</small></div><div class="body"><h1>${esc(p.title)}</h1><div class="text">${render(p.body)}</div>${foot}</div></article>`;
+function postView(posts, i) {
+  const older = posts[i + 1];
+  return article(posts[i], `<nav aria-label="Bài khác">${older ? card(older, '', 'Bài trước: ') : ''}<a href="#">Tất cả bài viết</a>${token() ? `<br><a class="edit-link" href="#edit/${posts[i].id}">Sửa bài này</a>` : ''}</nav>`);
 }
-function ask() {
-  app.innerHTML = '<form><label for="pw">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password" required autofocus><button>Mở nhật ký</button><p role="alert"></p></form>';
-  app.firstChild.onsubmit = e => {
+
+// ---- gọi máy chủ ----
+const token = () => localStorage.getItem('diary-token');
+async function api(path, method = 'GET', data) {
+  let res;
+  try {
+    res = await fetch(API + path, {
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(path.startsWith('/admin') && { Authorization: `Bearer ${token()}` }) },
+      body: data && JSON.stringify(data),
+    });
+  } catch { throw new Error('Không kết nối được. Kiểm tra mạng rồi thử lại nhé.'); }
+  const out = await res.json().catch(() => ({}));
+  if (res.ok) return out;
+  if (res.status === 401 && path.startsWith('/admin')) localStorage.removeItem('diary-token');
+  throw Object.assign(new Error(out.error ?? 'Có lỗi, thử lại nhé.'), { status: res.status });
+}
+let posts; // bản công khai, tải một lần, tải lại sau khi lưu
+const loadPosts = async () => posts ??= (await api('/posts')).map(dated);
+
+// ---- viết ----
+function loginView() {
+  app.innerHTML = '<form><label for="pw">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password" required autofocus><button>Vào viết bài</button><p role="alert"></p></form>';
+  app.firstChild.onsubmit = async e => {
     e.preventDefault();
-    unlock(document.getElementById('pw').value).catch(() => { app.querySelector('p').textContent = 'Mật khẩu chưa đúng, thử lại nhé.'; });
+    const btn = app.querySelector('button');
+    btn.disabled = true;
+    try {
+      localStorage.setItem('diary-token', (await api('/login', 'POST', { password: $('pw').value })).token);
+      show();
+    } catch (err) { app.querySelector('p').textContent = err.message; btn.disabled = false; }
   };
 }
-if (DATA.data) {
-  const saved = sessionStorage.getItem('diary');
-  saved ? unlock(saved).catch(ask) : ask();
-} else { views = DATA; show(); }
+const status = p => p.body === null ? 'Nháp, chưa đăng' : p.draft_body === null ? 'Đã đăng' : 'Đã đăng, có bản nháp chưa đăng';
+function adminView(all) {
+  app.innerHTML = `<div class="admin"><h1>Viết bài</h1><p class="row"><a class="edit-link" href="#edit/new">Viết bài mới</a><button id="out">Đăng xuất</button></p><ul>${all.map(p => {
+    const d = dated({ ...p, title: p.draft_body === null ? p.title : p.draft_title });
+    return `<li><a href="#edit/${p.id}">${esc(d.title)}</a><small>${d.day}, ${d.full}. ${status(p)}</small></li>`;
+  }).join('')}</ul></div>`;
+  $('out').onclick = () => { localStorage.removeItem('diary-token'); location.hash = ''; };
+}
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+function editView(p) {
+  const isNew = !p, key = `diary-unsaved-${p?.id ?? 'new'}`;
+  const saved = p ? (p.draft_body === null ? { title: p.title, body: p.body } : { title: p.draft_title, body: p.draft_body }) : { title: '', body: '' };
+  const unsaved = JSON.parse(localStorage.getItem(key) ?? 'null');
+  const cur = unsaved ?? { ...saved, date: today(), version: p?.version ?? null };
+  app.innerHTML = `<form class="edit">
+    ${isNew ? `<label for="date">Ngày</label><input id="date" type="date" min="2000-01-01" max="2099-12-31" required value="${esc(cur.date)}">` : `<p class="kick">${dated(p).day}, ${dated(p).full}. ${status(p)}</p>`}
+    <label for="title">Tiêu đề</label><input id="title" maxlength="300" placeholder="Để trống thì lấy ngày làm tiêu đề">
+    <label for="text">Nội dung</label><textarea id="text" required placeholder="Mỗi dòng là một đoạn. ## đầu dòng là tiêu đề nhỏ, - là gạch đầu dòng, **đậm**, *nghiêng*"></textarea>
+    <div class="row"><button id="publish" type="button">Đăng</button><button id="draft" type="button" class="alt">Lưu nháp</button><button id="look" type="button" class="alt" aria-expanded="false">Xem trước</button>${isNew ? '' : '<button id="old" type="button" class="alt">Bản cũ</button><button id="del" type="button" class="alt">Xóa bài</button>'}</div>
+    <p role="status" id="msg"></p><div id="history"></div></form><div id="preview" hidden></div>`;
+  $('title').value = cur.title; $('text').value = cur.body;
+  const msg = s => { $('msg').textContent = s; };
+  const id = () => isNew ? $('date').value.replaceAll('-', '').slice(2) : p.id;
+  // Giữ chữ đang gõ trên máy này cho tới khi lưu xong, lỡ tắt tab hay hết phiên cũng không mất.
+  const keep = () => localStorage.setItem(key, JSON.stringify({ title: $('title').value, body: $('text').value, date: $('date')?.value, version: cur.version }));
+  const preview = () => { if (!$('preview').hidden && id().length === 6) $('preview').innerHTML = article(dated({ id: id(), title: $('title').value.trim(), body: $('text').value }), ''); };
+  app.firstChild.oninput = () => { keep(); preview(); };
+  app.firstChild.onsubmit = e => e.preventDefault();
+  if (unsaved) {
+    msg('Đã lấy lại phần bạn gõ mà chưa lưu. ');
+    const drop = Object.assign(document.createElement('button'), { type: 'button', className: 'alt', textContent: 'Bỏ phần đó' });
+    drop.onclick = () => { localStorage.removeItem(key); show(); };
+    $('msg').append(drop);
+  }
+  const save = async publish => {
+    if (!app.firstChild.reportValidity()) return;
+    const buttons = app.querySelectorAll('.row button'), fields = app.querySelectorAll('input, textarea');
+    buttons.forEach(b => b.disabled = true); fields.forEach(f => f.readOnly = true);
+    msg('Đang lưu…');
+    try {
+      const target = id();
+      await api(`/admin/posts/${target}`, 'PUT', { title: $('title').value, body: $('text').value, publish, version: cur.version });
+      localStorage.removeItem(key);
+      posts = undefined;
+      if (publish) location.hash = target;
+      else if (isNew) location.replace(`#edit/${target}`);
+      else { await show(); if ($('msg')) $('msg').textContent = 'Đã lưu nháp.'; }
+    } catch (err) {
+      keep();
+      msg(err.status === 401 ? 'Phiên đăng nhập đã hết. Chữ bạn gõ vẫn được giữ, tải lại trang để nhập mật khẩu.' : err.message);
+      buttons.forEach(b => b.disabled = false); fields.forEach(f => f.readOnly = false);
+    }
+  };
+  $('publish').onclick = () => save(true);
+  $('draft').onclick = () => save(false);
+  $('look').onclick = () => { const h = $('preview').hidden = !$('preview').hidden; $('look').setAttribute('aria-expanded', !h); preview(); };
+  if (isNew) return;
+  $('old').onclick = async () => {
+    try {
+      const revs = await api(`/admin/posts/${p.id}/revisions`);
+      $('history').innerHTML = `<label for="rev">Chọn một bản để đưa vào khung soạn (chưa lưu gì cho tới khi bạn bấm Lưu nháp hoặc Đăng)</label><select id="rev"><option value="">Chọn bản cũ</option>${revs.map((r, i) => `<option value="${i}">${new Date(r.saved_at).toLocaleString('vi-VN')}, ${r.published ? 'đăng' : 'nháp'}, ${r.body.length} ký tự</option>`).join('')}</select>`;
+      $('rev').onchange = e => { const r = revs[e.target.value]; if (r) { $('title').value = r.title; $('text').value = r.body; } };
+    } catch (err) { msg(err.message); }
+  };
+  $('del').onclick = async () => {
+    if (!confirm('Xóa bài này khỏi trang?')) return;
+    try {
+      await api(`/admin/posts/${p.id}`, 'DELETE');
+      localStorage.removeItem(key); posts = undefined; location.hash = 'admin';
+    } catch (err) { msg(err.message); }
+  };
+}
+
+// ---- điều hướng ----
+let turn = 0;
+async function show() {
+  const mine = ++turn, hash = location.hash.slice(1), writing = hash === 'admin' || hash.startsWith('edit/');
+  if (writing && !token()) return loginView();
+  if (writing || !posts) app.innerHTML = '<p>Đang mở nhật ký…</p>';
+  try {
+    const all = await (writing ? api('/admin/posts') : loadPosts());
+    if (mine !== turn) return;
+    if (hash === 'admin') adminView(all);
+    else if (writing) {
+      const p = all.find(p => p.id === hash.slice(5));
+      if (!p && hash !== 'edit/new') { location.replace('#admin'); return; }
+      editView(p);
+    } else {
+      const i = all.findIndex(p => p.id === hash);
+      app.innerHTML = i < 0 ? listView(all) : postView(all, i);
+    }
+    scrollTo(0, 0);
+  } catch (err) {
+    if (mine !== turn) return;
+    if (writing && err.status === 401) return loginView();
+    app.innerHTML = '<p role="alert"></p><p><button type="button">Thử lại</button></p>';
+    app.firstChild.textContent = err.message;
+    app.querySelector('button').onclick = show;
+  }
+}
+addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>
